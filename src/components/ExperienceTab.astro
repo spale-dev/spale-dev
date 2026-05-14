@@ -1,0 +1,207 @@
+---
+import type { ExperienceEntry } from "../content/experience";
+import { getTechIcon } from "../utils/tech-icons";
+
+interface Props {
+  entries: ExperienceEntry[];
+  locale: string;
+  labelWork: string;
+  labelEducation: string;
+  labelHobby: string;
+}
+
+const { entries, locale, labelWork, labelEducation, labelHobby } = Astro.props;
+const loc = locale as "en" | "nl";
+
+const workEntries = entries.filter((e) => e.type === "work");
+const educationEntries = entries.filter((e) => e.type === "education");
+const hobbyEntries = entries.filter((e) => e.type === "hobby");
+
+const tabs = [
+  { id: "work", label: labelWork },
+  { id: "education", label: labelEducation },
+  { id: "hobby", label: labelHobby },
+];
+
+function getInitials(company: string): string {
+  const clean = company.split("/")[0].trim();
+  const words = clean
+    .split(/\s+/)
+    .filter((w) => w.length > 1 && !/^(de|van|the|and|&)$/i.test(w));
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return words
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+}
+---
+
+<div class="experience-tabs">
+  <div class="relative flex border-b border-divider mb-10" role="tablist">
+    {
+      tabs.map((tab, i) => (
+        <button
+          class:list={[
+            "tab-btn font-body text-[10px] tracking-[0.2em] uppercase py-3 mr-6 border-b-2 -mb-px transition-colors duration-150",
+            i === 0
+              ? "text-walnut-dark border-walnut-dark"
+              : "text-walnut-mid border-transparent hover:text-walnut-dark",
+          ]}
+          data-tab={tab.id}
+          id={`tab-${tab.id}`}
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-controls={`panel-${tab.id}`}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    [
+      { id: "work", data: workEntries },
+      { id: "education", data: educationEntries },
+      { id: "hobby", data: hobbyEntries },
+    ].map(({ id, data }, panelIndex) => (
+      <div
+        class="tab-panel"
+        data-panel={id}
+        id={`panel-${id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${id}`}
+        hidden={panelIndex !== 0}
+      >
+        {data.map((entry) => (
+          <div class="py-8 border-b border-divider last:border-0">
+            <div class="flex gap-4 md:gap-5">
+              <div class="shrink-0 w-10 h-10 mt-1 overflow-hidden bg-white border border-divider shadow rounded-md flex items-center justify-center">
+                {entry.image ? (
+                  <img
+                    src={entry.image}
+                    alt={entry.company}
+                    width="40"
+                    height="40"
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="font-display font-black rounded-md text-walnut-dark text-[10px] tracking-tight leading-none">
+                    {getInitials(entry.company)}
+                  </span>
+                )}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                  <div>
+                    <h3 class="font-display font-semibold italic text-walnut-dark text-lg leading-tight">
+                      {entry.role[loc]}
+                    </h3>
+                    <p class="font-body text-walnut-mid text-sm mt-0.5">
+                      {entry.company}
+                    </p>
+                  </div>
+                  <div class="text-right flex-shrink-0">
+                    <p class="font-body text-walnut-mid text-xs">
+                      {entry.period}
+                    </p>
+                    {entry.location && (
+                      <p class="font-body text-walnut-mid text-xs mt-0.5">
+                        {entry.location}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <ul class="space-y-1.5 mb-4">
+                  {entry.description[loc].map((line) => (
+                    <li class="font-body text-walnut-mid text-sm leading-relaxed">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                {entry.tech && (
+                  <div class="flex flex-wrap gap-x-4 gap-y-2 mt-3">
+                    {entry.tech.map((tech) => {
+                      const icon = getTechIcon(tech);
+                      return (
+                        <div class="flex items-center gap-1.5">
+                          {icon && (
+                            <img
+                              src={icon}
+                              alt=""
+                              aria-hidden="true"
+                              width="14"
+                              height="14"
+                              class="object-contain flex-shrink-0"
+                              loading="lazy"
+                            />
+                          )}
+                          <span class="font-body text-[10px] tracking-[0.15em] uppercase text-walnut-mid">
+                            {tech}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const container = document.querySelector(".experience-tabs");
+  if (container) {
+    const tabs = container.querySelectorAll<HTMLButtonElement>(".tab-btn");
+    const panels = container.querySelectorAll<HTMLElement>(".tab-panel");
+
+    function activateTab(tab: HTMLButtonElement) {
+      const target = tab.dataset.tab;
+      tabs.forEach((t) => {
+        t.classList.remove("text-walnut-dark", "border-walnut-dark");
+        t.classList.add("text-walnut-mid", "border-transparent");
+        t.setAttribute("aria-selected", "false");
+        t.setAttribute("tabindex", "-1");
+      });
+      tab.classList.add("text-walnut-dark", "border-walnut-dark");
+      tab.classList.remove("text-walnut-mid", "border-transparent");
+      tab.setAttribute("aria-selected", "true");
+      tab.setAttribute("tabindex", "0");
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== target;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = tabs[(index + 1) % tabs.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+          activateTab(prev);
+          prev.focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateTab(tabs[0]);
+          tabs[0].focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateTab(tabs[tabs.length - 1]);
+          tabs[tabs.length - 1].focus();
+        }
+      });
+    });
+  }
+</script>

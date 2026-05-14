@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Doodle from "../../components/Doodle.astro";
+import ExperienceTab from "../../components/ExperienceTab.astro";
+import SkillBadge from "../../components/SkillBadge.astro";
+import { t } from "../../i18n/utils";
+import { entries, certifications } from "../../content/experience";
+import { skills } from "../../content/skills";
+
+const locale = "en";
+const path = "/en/experience/";
+---
+
+<BaseLayout
+  title={t(locale, "meta.experience.title")}
+  description={t(locale, "meta.experience.description")}
+  locale={locale}
+  path={path}
+>
+  <div
+    class="relative pt-16 pb-8 md:pt-24 border-b border-divider mb-12 md:mb-16"
+  >
+    <Doodle
+      variant="heading"
+      class="absolute right-0 top-1/2 -translate-y-1/2 text-walnut-mid opacity-[0.12] pointer-events-none select-none max-w-[38vw] md:max-w-none"
+    />
+    <h1
+      class="font-display font-black text-walnut-dark text-[clamp(2.5rem,5vw,5.5rem)] leading-none uppercase tracking-tight"
+    >
+      {t(locale, "experience.heading")}
+    </h1>
+  </div>
+
+  <ExperienceTab
+    entries={entries}
+    locale={locale}
+    labelWork={t(locale, "experience.tab_work")}
+    labelEducation={t(locale, "experience.tab_education")}
+    labelHobby={t(locale, "experience.tab_hobby")}
+  />
+
+  <div class="mt-20 pt-12">
+    <h3
+      class="font-body text-[10px] tracking-[0.25em] uppercase text-walnut-mid mb-8"
+    >
+      {t(locale, "experience.skills_heading")}
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+      {
+        skills.map((skill) => (
+          <SkillBadge name={skill.name} description={skill.description.en} />
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mt-16 pt-12 pb-16">
+    <h3
+      class="font-body text-[10px] tracking-[0.25em] uppercase text-walnut-mid mb-8"
+    >
+      {t(locale, "experience.certifications_heading")}
+    </h3>
+    <div>
+      {
+        certifications.map((cert) => (
+          <div class="border-b border-divider py-4 last:border-0">
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <span class="font-body text-walnut-dark text-sm">
+                {cert.name}
+              </span>
+              <div class="flex gap-4">
+                <span class="font-body text-walnut-mid text-xs">
+                  {cert.issuer}
+                </span>
+                <span class="font-body text-walnut-mid text-xs">
+                  {cert.valid}
+                </span>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

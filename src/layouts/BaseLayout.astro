@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import { getAlternateUrl } from "../i18n/utils";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: string;
+  path: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, locale, path, jsonLd } = Astro.props;
+const site = "https://stefanopaletta.vercel.app";
+const canonicalUrl = `${site}${path}`;
+const altLocale = locale === "en" ? "nl" : "en";
+const altUrl = `${site}${getAlternateUrl(path)}`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale} href={canonicalUrl} />
+    <link rel="alternate" hreflang={altLocale} href={altUrl} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/en/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "en" ? "en_US" : "nl_BE"} />
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=Caveat:wght@400..700&family=DM+Sans:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <slot name="head" />
+  </head>
+  <body class="bg-linen text-walnut-dark font-body min-h-screen antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:bg-walnut-dark focus-visible:text-linen focus-visible:font-body focus-visible:text-sm focus-visible:px-4 focus-visible:py-2"
+    >
+      Skip to content
+    </a>
+    <Nav locale={locale} currentPath={path} />
+    <main
+      id="main-content"
+      class="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-16"
+    >
+      <slot />
+    </main>
+    <footer class="mt-24 border-t border-divider">
+      <div
+        class="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-16 py-8 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-2.5">
+          <img src="/favicon.png" alt="" aria-hidden="true" width="22" height="22" class="opacity-70" />
+          <span class="font-display font-light italic text-walnut-mid text-base">spale.dev</span>
+        </div>
+        <span class="font-body text-walnut-mid text-xs">
+          {new Date().getFullYear()}
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "about": "About",
+    "experience": "Experience"
+  },
+  "meta": {
+    "home": {
+      "title": "Stefano Paletta | Full-Stack Developer",
+      "description": "Full-stack developer at ACA Group, working on an enterprise platform used by 880,000+ workers across Belgium. Based in Limburg, Belgium."
+    },
+    "about": {
+      "title": "About Stefano Paletta",
+      "description": "Full-stack developer based in Limburg, Belgium. Building enterprise web apps at ACA Group with Angular, Spring Boot, and PostgreSQL."
+    },
+    "experience": {
+      "title": "Experience | Stefano Paletta",
+      "description": "Work history and skills of Stefano Paletta, Solution Engineer at ACA Group, building enterprise software for 880,000+ workers in Belgium."
+    }
+  },
+  "home": {
+    "location": "Limburg · Belgium",
+    "intro": "Full-stack developer at ACA Group in Hasselt, working on an enterprise platform used by 880,000+ workers across Belgium.",
+    "cta_projects": "See My Work"
+  },
+  "about": {
+    "heading": "About Me",
+    "bio": [
+      "I'm a full-stack developer from Limburg, Belgium. Since graduating from Hogeschool PXL in 2024, I've been working at ACA Group as a Solution Engineer, building an enterprise portal for IDEWE, Belgium's largest workplace prevention provider.",
+      "Day to day: Angular frontends, Java Spring Boot APIs, PostgreSQL databases. Working across a large, multi-repo enterprise codebase, I've shipped production features, worked in Agile sprints, and picked up a lot about what it takes to build software that people genuinely rely on.",
+      "Outside of work, I co-organize RESPWN Expo, a gaming event in Genk, handling the website, social media, and event branding. It keeps the creative side of me active.",
+      "I care about building things that work well and hold up over time. Whether it's a large enterprise codebase or a side project, I try to bring the same attention to quality to everything I build."
+    ],
+    "languages_heading": "Languages",
+    "languages": [
+      {
+        "name": "Dutch (Belgian)",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Professional"
+      }
+    ],
+    "linkedin_label": "Connect on LinkedIn"
+  },
+  "experience": {
+    "heading": "Experience",
+    "tab_work": "Work Experience",
+    "tab_education": "Education",
+    "tab_hobby": "Side Projects",
+    "skills_heading": "Skills & Technologies",
+    "certifications_heading": "Certifications",
+    "present": "Present"
+  }
+}

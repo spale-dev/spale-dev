@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Doodle from "../../components/Doodle.astro";
+import { t } from "../../i18n/utils";
+
+const locale = "en";
+const path = "/en/";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Stefano Paletta",
+  jobTitle: "Solution Engineer",
+  url: "https://stefanopaletta.vercel.app/en/",
+  sameAs: ["https://www.linkedin.com/in/stefanopaletta"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Houthalen-Helchteren",
+    addressRegion: "Limburg",
+    addressCountry: "BE",
+  },
+  knowsLanguage: ["nl", "en"],
+};
+
+const BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
+const stack = [
+  { name: "Angular", src: `${BASE}/angular/angular-original.svg` },
+  { name: "Java", src: `${BASE}/java/java-original.svg` },
+  { name: "Spring Boot", src: `${BASE}/spring/spring-original.svg` },
+  { name: "PostgreSQL", src: `${BASE}/postgresql/postgresql-original.svg` },
+  { name: "Node.js", src: `${BASE}/nodejs/nodejs-original.svg` },
+  { name: "Git", src: `${BASE}/git/git-original.svg` },
+];
+---
+
+<BaseLayout
+  title={t(locale, "meta.home.title")}
+  description={t(locale, "meta.home.description")}
+  locale={locale}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <section class="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
+    <Doodle
+      variant="hero"
+      class="absolute right-0 top-4 text-walnut-mid opacity-[0.12] pointer-events-none select-none max-w-[38vw] lg:max-w-none"
+    />
+    <h1 class="mb-10 md:mb-14 text-walnut-dark mix-blend-multiply">
+      <span
+        class="block font-display font-black uppercase tracking-tight leading-[0.88] text-[clamp(2.5rem,7vw,8rem)]"
+        >Solution</span
+      >
+      <span
+        class="block font-script font-normal leading-[1.05] text-[clamp(2.25rem,6.5vw,7.5rem)]"
+        >Engineer</span
+      >
+      <span
+        class="block font-display font-black uppercase tracking-tight leading-[0.88] text-[clamp(2.5rem,7vw,8rem)]"
+        >&amp; Full-Stack</span
+      >
+      <span
+        class="block font-script font-normal leading-[1.05] text-[clamp(2.25rem,6.5vw,7.5rem)]"
+        >Developer.</span
+      >
+    </h1>
+
+    <div
+      class="border-t border-divider pt-6 flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-12"
+    >
+      <div class="max-w-lg">
+        <p
+          class="font-body text-walnut-mid text-[10px] tracking-[0.25em] uppercase mb-2"
+        >
+          {t(locale, "home.location")}
+        </p>
+        <p class="font-body text-walnut-mid text-base leading-relaxed">
+          {t(locale, "home.intro")}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a
+          href={`/${locale}/experience/`}
+          class="group font-body text-[11px] tracking-[0.15em] uppercase bg-walnut-dark text-linen px-5 py-2.5 hover:bg-walnut-mid transition-colors flex items-center gap-2"
+        >
+          {t(locale, "home.cta_projects")}
+          <span
+            class="transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true">→</span
+          >
+        </a>
+        <a
+          href="https://www.linkedin.com/in/stefanopaletta"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-walnut-dark border border-walnut-light p-2.5 hover:border-walnut-dark hover:bg-walnut-dark hover:text-linen transition-colors"
+          aria-label="LinkedIn"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="w-4 h-4"
+          >
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 pt-8 border-t border-divider flex flex-wrap items-center gap-x-6 gap-y-3"
+    >
+      <span
+        class="font-body text-[9px] tracking-[0.25em] uppercase text-walnut-mid/60"
+        >Working with</span
+      >
+      {
+        stack.map((tech) => (
+          <a href={`/${locale}/experience/`} aria-label="View experience page">
+            <img
+              src={tech.src}
+              alt={tech.name}
+              title={tech.name}
+              width="22"
+              height="22"
+              class="object-contain opacity-60 hover:opacity-100 transition-opacity duration-150"
+              loading="lazy"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

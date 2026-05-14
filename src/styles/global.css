@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-linen: #F8F4E1;
+  --color-walnut-dark: #543310;
+  --color-walnut-mid: #74512D;
+  --color-walnut-light: #AF8F6F;
+  --color-divider: #D4CDB8;
+
+  --font-display: "Outfit", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  font-optical-sizing: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-walnut-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='0.11'/></svg>"),
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 27px,
+      rgba(212, 205, 184, 0.22) 27px,
+      rgba(212, 205, 184, 0.22) 28px
+    );
+  background-repeat: repeat, repeat;
+  background-size: 300px 300px, 100% 28px;
+}

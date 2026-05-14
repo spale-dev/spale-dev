@@ -1,0 +1,23 @@
+---
+import { getAlternateUrl } from '../i18n/utils';
+
+interface Props {
+  locale: string;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const altLocale = locale === 'en' ? 'nl' : 'en';
+const altUrl = getAlternateUrl(currentPath);
+
+const countryCode = { en: 'gb', nl: 'be' };
+const langName = { en: 'English', nl: 'Nederlands' };
+---
+
+<a
+  href={altUrl}
+  class={`fi fi-${countryCode[altLocale as keyof typeof countryCode]} rounded-sm opacity-60 hover:opacity-100 transition-opacity duration-150`}
+  aria-label={`Switch to ${langName[altLocale as keyof typeof langName]}`}
+  title={langName[altLocale as keyof typeof langName]}
+  style="font-size: 1.1rem; line-height: 1;"
+></a>

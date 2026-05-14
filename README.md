@@ -1,29 +1,21 @@
-<h1 align="center">Hi 👋, I'm Stefano 🇧🇪 🇮🇹</h1>
+# Stefano Paletta
 
-<h3 align="center">Aspiring full stack developer seeking to expand his skills</h3>
-
----
-
-  <h2 align="center"> Github Statistics 📈 </h2>
-  
-  <div align="center"> 
-     <a href="">
-      <img align="center" src="https://github-readme-stats-sigma-five.vercel.app/api?username=spale-dev&show_icons=true&include_all_commits=true&count_private=true&theme=react&line_height=40" />
-    </a>
-    <a href="">
-      <img align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=spale-dev&theme=react&line_height=40&hide=css"/>
-    </a>
-</div>
+**Solution Engineer & Full-Stack Developer** — Limburg, Belgium
 
 ---
 
-  <h2 align="center">Connect with me 📲</h2>
-  
-  <div align="center"> 
-  <a href="https://stackoverflow.com/users/20458282">
-    <img src="https://skillicons.dev/icons?i=stackoverflow&theme=dark">
-  </a>
-  <a href="https://www.linkedin.com/in/stefano-paletta-140321255/">
-    <img src="https://skillicons.dev/icons?i=linkedin&theme=dark">
-  </a>
-</div>
+I build and maintain enterprise software at **ACA Group**, currently working on the IDEWE client portal — a platform serving 880,000+ workers across Belgium. I'm drawn to the intersection of clean architecture and real-world impact: systems that scale, interfaces that make sense, and codebases people actually enjoy working in.
+
+## What I work with
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Angular · Next.js |
+| Backend | Java / Spring Boot · Node.js |
+| Database | PostgreSQL |
+| Tooling | Git · Agile |
+
+## Find me
+
+[![Portfolio](https://img.shields.io/badge/spale.dev-543310?style=flat-square&logo=astro&logoColor=white)](https://stefanopaletta.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/stefanopaletta)

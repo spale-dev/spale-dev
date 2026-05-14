@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Doodle from '../../components/Doodle.astro';
+import { t, tArray, tRaw } from '../../i18n/utils';
+
+const locale = 'en';
+const path = '/en/about/';
+
+interface LangEntry { name: string; level: string; }
+const languages = tRaw<LangEntry[]>(locale, 'about.languages');
+const bio = tArray(locale, 'about.bio');
+---
+
+<BaseLayout
+  title={t(locale, 'meta.about.title')}
+  description={t(locale, 'meta.about.description')}
+  locale={locale}
+  path={path}
+>
+  <div class="relative pt-16 pb-8 md:pt-24 border-b border-divider mb-12 md:mb-16">
+    <Doodle variant="heading" class="absolute right-0 top-1/2 -translate-y-1/2 text-walnut-mid opacity-[0.12] pointer-events-none select-none max-w-[38vw] md:max-w-none" />
+    <h1 class="font-display font-black text-walnut-dark text-[clamp(2.5rem,5vw,5.5rem)] leading-none uppercase tracking-tight">
+      {t(locale, 'about.heading')}
+    </h1>
+  </div>
+
+  <div class="lg:grid lg:grid-cols-[2fr_1fr] lg:gap-16 pb-16">
+    <div class="space-y-5 mb-12 lg:mb-0">
+      {bio.map(paragraph => (
+        <p class="font-body text-walnut-mid text-base leading-relaxed">{paragraph}</p>
+      ))}
+    </div>
+
+    <div class="space-y-10">
+      <div>
+        <h3 class="font-body text-[10px] tracking-[0.25em] uppercase text-walnut-mid mb-5">
+          {t(locale, 'about.languages_heading')}
+        </h3>
+        <div class="space-y-0">
+          {languages.map(lang => (
+            <div class="flex justify-between items-baseline border-b border-divider py-3">
+              <span class="font-body text-walnut-dark text-sm">{lang.name}</span>
+              <span class="font-body text-walnut-mid text-xs tracking-[0.1em] uppercase">{lang.level}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <a
+        href="https://www.linkedin.com/in/stefanopaletta"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2 font-body text-[11px] tracking-[0.15em] uppercase bg-walnut-dark text-linen px-5 py-2.5 hover:bg-walnut-mid transition-colors"
+      >
+        {t(locale, 'about.linkedin_label')}
+        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

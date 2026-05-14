@@ -1,0 +1,50 @@
+---
+interface Props {
+  variant?: "hero" | "heading";
+  class?: string;
+}
+const { variant = "heading", class: className = "" } = Astro.props;
+---
+
+<img
+  src=""
+  alt=""
+  aria-hidden="true"
+  class={`h-auto ${className}`}
+  data-doodle
+  data-variant={variant}
+/>
+
+<script>
+  const doodles = [
+    "09208631997bba8d5bf29fe3af35903b-removebg-preview.png",
+    "152d4f0b06fd35373bcad8a47783a82d-removebg-preview.png",
+    "1988c382eac22f0f8f176f9e3a13eee5-removebg-preview.png",
+    "2db0b3fde7943a933d3b669b79b232ed-removebg-preview.png",
+    "354d163dca3bebdc7a39fc2db1dabd53-removebg-preview.png",
+    "35e5e6de4675a9eca8639d76be671cd7-removebg-preview.png",
+    "3a605ad531bd7721985ab3803670b272-removebg-preview.png",
+    "886923e010a86d2ba43b40e2a0de9856-removebg-preview.png",
+    "ae0ee1707c1ff6dc20a14db4f1edd7ae-removebg-preview.png",
+    "b5cd50915a9025f77958849c29847a87-removebg-preview.png",
+    "cb708a5d108c507c7875c96bf9484083-removebg-preview.png",
+    "cd8d224014b1cca72017dcffbb12acb7-removebg-preview.png",
+    "dc4f5edaf033fafa6351edf24cd6fa92-removebg-preview.png",
+    "ff87f87b60db10cc34521245906f1dc1-removebg-preview.png",
+  ];
+
+  document
+    .querySelectorAll<HTMLImageElement>("[data-doodle]")
+    .forEach((img) => {
+      const picked = doodles[Math.floor(Math.random() * doodles.length)];
+      const rotation = Math.random() * 16 - 8;
+      const flip = Math.random() < 0.5;
+      const isHero = img.dataset.variant === "hero";
+      const minW = isHero ? 260 : 70;
+      const maxW = isHero ? 400 : 130;
+      const width = Math.floor(Math.random() * (maxW - minW + 1)) + minW;
+      img.src = `/doodles/${picked}`;
+      img.style.width = `${width}px`;
+      img.style.transform = `rotate(${rotation}deg)${flip ? " scaleX(-1)" : ""}`;
+    });
+</script>
