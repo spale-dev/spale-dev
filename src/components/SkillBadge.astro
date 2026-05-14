@@ -12,9 +12,9 @@ const icon = getTechIcon(name);
 <div class="group flex items-center gap-4 py-4 border-b border-divider hover:bg-walnut-dark/[0.04] transition-colors duration-150 cursor-default">
   <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center">
     {icon ? (
-      <img src={icon} alt="" aria-hidden="true" width="26" height="26" class="object-contain" loading="lazy" />
+      <img src={icon} alt="" aria-hidden="true" width="26" height="26" class="object-contain transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" loading="lazy" />
     ) : (
-      <span class="font-display font-black text-walnut-dark text-base leading-none select-none">
+      <span class="font-display font-black text-walnut-dark text-base leading-none select-none inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
         {name.charAt(0)}
       </span>
     )}

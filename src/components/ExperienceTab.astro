@@ -175,7 +175,13 @@ function getInitials(company: string): string {
       tab.setAttribute("aria-selected", "true");
       tab.setAttribute("tabindex", "0");
       panels.forEach((panel) => {
-        panel.hidden = panel.dataset.panel !== target;
+        if (panel.dataset.panel === target) {
+          panel.hidden = false;
+          panel.classList.add("panel-enter");
+          panel.addEventListener("animationend", () => panel.classList.remove("panel-enter"), { once: true });
+        } else {
+          panel.hidden = true;
+        }
       });
     }
 
