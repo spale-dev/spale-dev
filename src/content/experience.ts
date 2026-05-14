@@ -10,6 +10,7 @@ export interface ExperienceEntry {
   description: { en: string[]; nl: string[] };
   tech?: string[];
   image?: string;
+  url?: string;
 }
 
 export const entries: ExperienceEntry[] = [
@@ -27,9 +28,9 @@ export const entries: ExperienceEntry[] = [
         'Stack: Angular frontend, Java Spring Boot backend with RESTful APIs, PostgreSQL databases across multiple integrated repositories.',
       ],
       nl: [
-        'Ontwikkeling en onderhoud van het IDEWE-clientportaal, een enterprise platform voor meer dan 35.000 werkgevers en 880.000+ werknemers in België.',
-        "IDEWE is België's grootste externe dienstverlener voor preventie op het werk, met diensten rond arbeidsgezondheidszorg, veiligheid en ergonomie.",
-        "Stack: Angular frontend, Java Spring Boot backend met RESTful API's, PostgreSQL-databases verspreid over meerdere geïntegreerde repositories.",
+        'Meewerken aan het IDEWE-clientportaal, een enterprise platform voor meer dan 35.000 werkgevers en 880.000+ werknemers in heel België.',
+        'IDEWE is de grootste externe preventiedienst van België, actief rond arbeidsgezondheidszorg, veiligheid en ergonomie.',
+        "Stack: Angular frontend, Java Spring Boot backend met RESTful API's en PostgreSQL-databases verspreid over meerdere repositories.",
       ],
     },
     tech: ['Angular', 'Java', 'Spring Boot', 'PostgreSQL', 'Git', 'GitLab'],
@@ -48,8 +49,8 @@ export const entries: ExperienceEntry[] = [
         'The interface ran on a physical oscilloscope, which gave it a memorable retro feel.',
       ],
       nl: [
-        'Bouwde een AI-assistent voor Glitchi (een tak van AppFoundry), getraind op interne bedrijfskennis om vragen te beantwoorden en ondersteuning te bieden.',
-        'De interface draaide op een fysieke oscilloscoop, wat het een memorabele retro sfeer gaf.',
+        'Bouwde een AI-assistent voor Glitchi (een tak van AppFoundry), getraind op interne bedrijfskennis om collega\'s te helpen en vragen te beantwoorden.',
+        'De interface draaide op een fysieke oscilloscoop, wat het een onvergetelijke retro uitstraling gaf.',
       ],
     },
     tech: ['AI / LLM', 'Node.js', 'Git', 'Agile'],
@@ -65,11 +66,11 @@ export const entries: ExperienceEntry[] = [
     description: {
       en: [
         'Designed relational database schemas for structured data storage and efficient querying.',
-        'Processed raw data pipelines: cleaning, transforming, and persisting sensor readings for downstream analysis.',
+        'Processed raw data pipelines: cleaning, transforming, and persisting data for downstream analysis.',
       ],
       nl: [
-        "Ontwierp relationele databaseschema's voor gestructureerde dataopslag en efficiënte bevraging.",
-        'Verwerkte ruwe datapipelines: reiniging, transformatie en opslag van sensordata voor verdere analyse.',
+        "Ontwierp relationele databasestructuren voor gestructureerde dataopslag en efficiënt opvragen.",
+        'Verwerkte ruwe datapipelines: van opschoning en transformatie tot opslag van data voor verdere analyse.',
       ],
     },
     tech: ['Node.js', 'MySQL', 'Git', 'GitHub'],
@@ -87,7 +88,7 @@ export const entries: ExperienceEntry[] = [
     location: 'Hasselt, Belgium',
     description: {
       en: ['Studied full-stack development, application architecture, Agile methodologies, and collaborative software engineering.'],
-      nl: ['Studeerde full-stack development, applicatiearchitectuur, Agile-methodologieën en collaboratieve softwareprojecten.'],
+      nl: ['Opleiding in full-stack development, applicatiearchitectuur, Agile-methodologieën en teamgericht softwareontwerp.'],
     },
     image: '/images/pxl.jpg',
   },
@@ -103,9 +104,30 @@ export const entries: ExperienceEntry[] = [
     location: 'Helchteren, Belgium',
     description: {
       en: ['Technical secondary education in electricity and electronics.'],
-      nl: ['Technisch secundair onderwijs in elektriciteit en elektronica.'],
+      nl: ['Technisch secundair onderwijs met focus op elektriciteit en elektronica.'],
     },
     image: '/images/don_bosco_technisch_instituut_logo.jpg',
+  },
+  {
+    id: 'hairstylist-mp',
+    type: 'hobby',
+    company: 'Hairstylist MP',
+    role: { en: 'Web Developer', nl: 'Webontwikkelaar' },
+    period: 'Jul 2025 – Present',
+    location: 'Belgium · Remote',
+    description: {
+      en: [
+        'Designed and built a static marketing website for a local hair salon, covering design, development, and deployment.',
+        'Ongoing maintenance and updates. Built with Astro for fast load times and simple content management.',
+      ],
+      nl: [
+        'Een statische marketingwebsite ontworpen en gebouwd voor een lokale haarsalon, van ontwerp tot livegang.',
+        'Doorlopend onderhoud en updates. Gebouwd met Astro voor snelle laadtijden en eenvoudig beheer.',
+      ],
+    },
+    tech: ['Astro'],
+    image: '/images/hairstylistmp.jpg',
+    url: 'https://www.hairstylistmp.com',
   },
   {
     id: 'respwn',
@@ -123,12 +145,13 @@ export const entries: ExperienceEntry[] = [
         'Responsible for the RESPWN Expo website (Next.js + Tailwind), social media visuals (Adobe Photoshop), and online positioning.',
       ],
       nl: [
-        'Co-organisator van RESPWN Expo, een gamingevenement in de Limburghal in Genk voor gamers, indie developers, esportsteams en gezinnen.',
-        'Verantwoordelijk voor de RESPWN Expo-website (Next.js + Tailwind), sociale media visuals (Adobe Photoshop) en online positionering.',
+        'Co-organisator van RESPWN Expo, een gamingevenement in de Limburghal in Genk voor gamers, indie developers, esportsteams en families.',
+        'Instaan voor de RESPWN Expo-website (Next.js + Tailwind), social media-visuals (Adobe Photoshop) en online profilering.',
       ],
     },
     tech: ['Next.js', 'Tailwind CSS', 'Adobe Photoshop'],
     image: '/images/respwn.jpg',
+    url: 'https://www.respwn.be',
   },
 ];
 

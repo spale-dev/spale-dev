@@ -11,6 +11,7 @@ export const TECH_ICONS: Record<string, string | null> = {
   'Git': `${BASE}/git/git-original.svg`,
   'GitHub': `${BASE}/github/github-original.svg`,
   'GitLab': `${BASE}/gitlab/gitlab-original.svg`,
+  'Astro': `${BASE}/astro/astro-original.svg`,
   'Next.js': `${BASE}/nextjs/nextjs-original.svg`,
   'Tailwind CSS': `${BASE}/tailwindcss/tailwindcss-original.svg`,
   'Adobe Photoshop': `${BASE}/photoshop/photoshop-plain.svg`,

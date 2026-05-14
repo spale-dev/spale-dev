@@ -6,7 +6,7 @@
   "meta": {
     "home": {
       "title": "Stefano Paletta | Full-Stack Developer",
-      "description": "Full-stack developer bij ACA Group, werkend aan een enterprise platform dat door 880.000+ werknemers in België wordt gebruikt. Gebaseerd in Limburg, België."
+      "description": "Full-stack developer bij ACA Group in Hasselt, actief op een enterprise platform voor meer dan 880.000 werknemers in België. Woonachtig in Limburg."
     },
     "about": {
       "title": "Over Stefano Paletta",
@@ -14,21 +14,21 @@
     },
     "experience": {
       "title": "Ervaring | Stefano Paletta",
-      "description": "Werkervaring en skills van Stefano Paletta, Solution Engineer bij ACA Group, bouwer van enterprise software voor 880.000+ werknemers in België."
+      "description": "Werkervaring en vaardigheden van Stefano Paletta, Solution Engineer bij ACA Group, actief op enterprise software voor 880.000+ werknemers in België."
     }
   },
   "home": {
     "location": "Limburg · België",
-    "intro": "Full-stack developer bij ACA Group in Hasselt, werkend aan een enterprise platform dat door 880.000+ werknemers in België wordt gebruikt.",
+    "intro": "Full-stack developer bij ACA Group in Hasselt, actief op een enterprise platform voor meer dan 880.000 werknemers in België.",
     "cta_projects": "Mijn werk bekijken"
   },
   "about": {
     "heading": "Over mij",
     "bio": [
-      "Ik ben een full-stack developer uit Limburg, België. Sinds mijn afstuderen aan Hogeschool PXL in 2024 werk ik bij ACA Group als Solution Engineer aan een enterprise portaal voor IDEWE, de grootste externe preventiedienst van België.",
-      "Mijn dagelijkse werk draait om Angular frontends, Java Spring Boot API’s en PostgreSQL-databases. Binnen een grote enterprise codebase met meerdere repositories bouw ik mee aan nieuwe features, werk ik in Agile sprints en leer ik elke dag meer over wat er nodig is om betrouwbare software te maken waar mensen echt op rekenen.",
-      "Naast mijn werk co-organiseer ik RESPWN Expo, een gamingevenement in Genk, waarbij ik verantwoordelijk ben voor de website, social media en branding. Zo blijft de creatieve kant van mij actief.",
-      "Ik hecht veel waarde aan software die goed werkt en lang meegaat. Of het nu een grote enterprise codebase is of een zijproject, ik probeer altijd dezelfde aandacht voor kwaliteit mee te brengen."
+      "Ik ben een full-stack developer uit Limburg, België. Na mijn afstuderen aan Hogeschool PXL in 2024 ben ik bij ACA Group aan de slag gegaan als Solution Engineer, waar ik meewerk aan een enterprise portaal voor IDEWE, de grootste externe preventiedienst van België.",
+      "Dagelijks werk ik met Angular frontends, Java Spring Boot API's en PostgreSQL-databases. Binnen een grote codebase met meerdere repositories bouw ik mee aan nieuwe features, werk ik in Agile sprints en leer ik wat er écht nodig is om software te maken waar mensen elke dag op vertrouwen.",
+      "Naast mijn job co-organiseer ik RESPWN Expo, een gamingevenement in Genk, waar ik instaa voor de website, social media en branding. Zo houd ik ook de creatieve kant levend.",
+      "Ik hecht belang aan software die degelijk is en lang meehoudt. Of het nu een groot enterprise project is of een persoonlijk zijproject, ik probeer altijd hetzelfde kwaliteitsniveau mee te brengen."
     ],
     "languages_heading": "Talen",
     "languages": [

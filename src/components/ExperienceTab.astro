@@ -97,12 +97,23 @@ function getInitials(company: string): string {
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
                   <div>
-                    <h3 class="font-display font-semibold italic text-walnut-dark text-lg leading-tight">
-                      {entry.role[loc]}
-                    </h3>
-                    <p class="font-body text-walnut-mid text-sm mt-0.5">
-                      {entry.company}
-                    </p>
+                    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h3 class="font-display font-semibold italic text-walnut-dark text-lg leading-tight">
+                        {entry.role[loc]}
+                      </h3>
+                      {entry.url && (
+                        <a
+                          href={entry.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-body text-xs text-walnut-light hover:text-walnut-mid transition-colors duration-150 whitespace-nowrap"
+                          aria-label={`Visit ${entry.company} website`}
+                        >
+                          {new URL(entry.url).hostname.replace('www.', '')} ↗
+                        </a>
+                      )}
+                    </div>
+                    <p class="font-body text-walnut-mid text-sm mt-0.5">{entry.company}</p>
                   </div>
                   <div class="text-right flex-shrink-0">
                     <p class="font-body text-walnut-mid text-xs">
